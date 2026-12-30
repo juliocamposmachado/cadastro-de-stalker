@@ -89,11 +89,6 @@ legend{font-weight:850;padding:0 .4rem;color:#e9e2ff}
 .linha-botoes{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0}
 footer{border-top:1px solid var(--linha);margin-top:2rem;padding:1.4rem 1rem 2.2rem;background:#050409;color:var(--muted);text-align:center}
 footer strong{color:var(--texto)}
-#tela-neutra{display:none;position:fixed;inset:0;z-index:100;background:#fff;color:#222;padding:2rem 1rem;font-family:Arial,sans-serif}
-#tela-neutra .busca{max-width:640px;margin:12vh auto 0;text-align:center}
-#tela-neutra h2{font-weight:400;font-size:2rem;color:#444}
-#tela-neutra input{width:100%;padding:.8rem;border:1px solid #ccc;border-radius:999px;color:#222;background:#fff}
-#tela-neutra button{margin-top:1.2rem;background:#f3f3f3;border:1px solid #ddd;border-radius:.4rem;padding:.55rem 1rem;color:#333;cursor:pointer}
 .oculto{display:none!important}
 </style>
 </head>
@@ -390,14 +385,6 @@ footer strong{color:var(--texto)}
   </p>
   <p>Sem banco central: registros cifrados/assinados espelhados em paste público e brokers MQTT públicos. Em perigo imediato, ligue 190.</p>
 </footer>
-
-<div id="tela-neutra" aria-hidden="true">
-  <div class="busca">
-    <h2>Busca</h2>
-    <input type="text" placeholder="Pesquisar" aria-label="Pesquisar">
-    <br><button type="button" id="voltar-site">Voltar</button>
-  </div>
-</div>
 
 <script id="stalker-core">
 "use strict";
@@ -813,21 +800,22 @@ if (typeof module !== "undefined") module.exports = STALKER;
     el.className = "status" + (classe ? " " + classe : "");
   }
 
-  /* ---------- saída rápida ---------- */
+  /* ---------- saída rápida ----------
+     Um toque (ou tecla Esc) apaga a tela na hora e troca esta página pelo
+     iFood, que mostra os restaurantes próximos pelo endereço/localização
+     que ele já tem. location.replace substitui esta página no histórico
+     da aba: o botão Voltar não retorna para cá. Não pedimos localização
+     aqui — o pedido de permissão atrasaria a saída e chamaria atenção. */
   function sairRapido() {
-    $("tela-neutra").style.display = "block";
-    $("tela-neutra").setAttribute("aria-hidden", "false");
-    document.title = "Busca";
-    const campo = document.querySelector("#tela-neutra input");
-    if (campo) campo.focus();
+    try { sessionStorage.clear(); } catch (e) {}
+    document.querySelectorAll("form").forEach(f => { try { f.reset(); } catch (e) {} });
+    document.title = "iFood";
+    document.body.innerHTML = "";
+    document.body.style.background = "#fff";
+    location.replace("https://www.ifood.com.br/");
   }
   document.querySelectorAll("[data-sair]").forEach(b => b.addEventListener("click", sairRapido));
   document.addEventListener("keydown", e => { if (e.key === "Escape") sairRapido(); });
-  $("voltar-site").addEventListener("click", () => {
-    $("tela-neutra").style.display = "none";
-    $("tela-neutra").setAttribute("aria-hidden", "true");
-    document.title = "Cadastro de Stalker — Você não está só";
-  });
 
   /* ---------- abas ---------- */
   function abrirAba(nome) {
