@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cadastro protegido de perseguição/stalking: denuncie com envelope cifrado para a moderação, peça ajuda e veja casos públicos anonimizados e assinados.">
+<meta name="referrer" content="no-referrer">
+<title>Cadastro de Stalker — Você não está só</title>
+<style>
+:root{
+  --fundo:#07060b; --fundo2:#100d1d; --cartao:#151126; --cartao2:#1b1633;
+  --texto:#f4f1ff; --muted:#c9c2e6; --linha:#3a3163; --roxo:#7c3aed; --roxo2:#a78bfa;
+  --vermelho:#e11d48; --vermelho2:#fb7185; --ok:#34d399; --alerta:#fbbf24; --campo:#0d0a1a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:var(--roxo2)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--alerta);outline-offset:2px}
+.barra-emergencia{position:sticky;top:0;z-index:50;display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.55rem .8rem;background:rgba(7,6,11,.96);border-bottom:1px solid var(--linha)}
+.barra-emergencia .marca{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.barra-emergencia nav{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-block;border:1px solid var(--linha);background:var(--cartao2);color:var(--texto);border-radius:.7rem;padding:.65rem 1rem;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{border-color:var(--roxo2)}
+.btn-primario{background:linear-gradient(135deg,var(--roxo),#5b21b6);border-color:var(--roxo2)}
+.btn-perigo{background:linear-gradient(135deg,var(--vermelho),#881337);border-color:var(--vermelho2)}
+.btn-sair{background:#fff;color:#111;border-color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero{position:relative;overflow:hidden;padding:3.2rem 1rem 2.6rem;background:
+  radial-gradient(560px 300px at 18% 18%,rgba(167,139,250,.34),transparent 62%),
+  radial-gradient(700px 380px at 88% 8%,rgba(225,29,72,.20),transparent 60%),
+  linear-gradient(180deg,#050409 0%,#120d26 52%,#07060b 100%)}
+.hero::before{content:"";position:absolute;inset:auto -10% -42% -10%;height:62%;background:
+  linear-gradient(180deg,transparent,rgba(124,58,237,.16)),
+  repeating-linear-gradient(90deg,transparent 0 90px,rgba(0,0,0,.55) 90px 118px,transparent 118px 210px);
+  filter:blur(1px);transform:skewY(-2deg)}
+.hero::after{content:"";position:absolute;left:8%;bottom:12%;width:14px;height:14px;border-radius:50%;background:#fff7d6;box-shadow:0 0 34px 18px rgba(255,240,190,.45),0 0 120px 70px rgba(167,139,250,.22)}
+.hero .dentro{position:relative;z-index:1;max-width:980px;margin:0 auto}
+.selo{display:inline-block;border:1px solid var(--roxo2);color:#e9e2ff;border-radius:999px;padding:.25rem .75rem;font-weight:700;background:rgba(124,58,237,.22)}
+h1{font-size:clamp(2.6rem,9vw,5.6rem);line-height:.95;margin:.7rem 0 .4rem;text-transform:uppercase;letter-spacing:.01em}
+h1 .destaque{background:linear-gradient(90deg,var(--roxo2),var(--vermelho2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitulo{font-size:clamp(1.35rem,4.5vw,2.2rem);font-weight:850;margin:.2rem 0}
+.hero p{max-width:720px;color:var(--muted);font-size:1.06rem}
+.acoes{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+main{max-width:980px;margin:0 auto;padding:1rem}
+.abas{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.aba{flex:1 1 150px}
+.aba[aria-selected="true"]{background:linear-gradient(135deg,var(--roxo),#5b21b6);border-color:var(--roxo2)}
+section.painel{display:none;background:linear-gradient(180deg,var(--cartao),#100c20);border:1px solid var(--linha);border-radius:1rem;padding:1.1rem;margin-bottom:1.2rem;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+section.painel.ativo{display:block}
+h2{font-size:1.7rem;margin:.1rem 0 .6rem}
+h3{margin:1.2rem 0 .45rem;color:#e9e2ff}
+.aviso{border:1px solid var(--alerta);background:rgba(251,191,36,.10);border-radius:.8rem;padding:.8rem .95rem;margin:.9rem 0}
+.aviso-vermelho{border-color:var(--vermelho2);background:rgba(225,29,72,.12)}
+.aviso-ok{border-color:var(--ok);background:rgba(52,211,153,.10)}
+.muted{color:var(--muted)}
+.grade{display:grid;grid-template-columns:1fr;gap:.9rem}
+@media(min-width:720px){.grade-2{grid-template-columns:1fr 1fr}}
+label.campo{display:block;font-weight:700;margin:.75rem 0 .3rem}
+input[type="text"],input[type="tel"],input[type="email"],select,textarea{width:100%;background:var(--campo);color:var(--texto);border:1px solid var(--linha);border-radius:.65rem;padding:.72rem .8rem}
+textarea{min-height:110px;resize:vertical}
+textarea.codigo{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;word-break:break-all}
+fieldset{border:1px solid var(--linha);border-radius:.85rem;padding:.8rem;margin:.9rem 0;background:rgba(255,255,255,.025)}
+legend{font-weight:850;padding:0 .4rem;color:#e9e2ff}
+.opcoes{display:grid;grid-template-columns:1fr;gap:.45rem}
+@media(min-width:720px){.opcoes{grid-template-columns:1fr 1fr}}
+.opcao{display:flex;gap:.6rem;align-items:flex-start;background:rgba(13,10,26,.75);border:1px solid #2b2450;border-radius:.65rem;padding:.62rem .7rem;cursor:pointer}
+.opcao input{margin-top:.22rem;width:1.15rem;height:1.15rem;accent-color:var(--roxo)}
+.consentimento{display:flex;gap:.65rem;align-items:flex-start;margin:1rem 0}
+.consentimento input{margin-top:.25rem;width:1.2rem;height:1.2rem;accent-color:var(--vermelho)}
+.status{font-weight:750;margin-top:.8rem;white-space:pre-wrap}
+.status.erro{color:var(--vermelho2)} .status.ok{color:var(--ok)}
+.casos{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:1rem}
+@media(min-width:760px){.casos{grid-template-columns:1fr 1fr}}
+.caso{border:1px solid var(--linha);border-radius:.9rem;padding:1rem;background:rgba(13,10,26,.8)}
+.caso h3{margin-top:0}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
+.etiqueta{border:1px solid var(--roxo);background:rgba(124,58,237,.18);border-radius:999px;padding:.18rem .6rem;font-size:.92rem}
+.etiqueta.ajuda{border-color:var(--vermelho);background:rgba(225,29,72,.15)}
+.registro{border:1px solid var(--linha);border-radius:.85rem;padding:.9rem;margin:.8rem 0;background:rgba(13,10,26,.8)}
+.registro pre{white-space:pre-wrap;word-break:break-word;background:#080612;border:1px solid #2b2450;border-radius:.65rem;padding:.75rem;max-height:360px;overflow:auto}
+.linha-botoes{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0}
+footer{border-top:1px solid var(--linha);margin-top:2rem;padding:1.4rem 1rem 2.2rem;background:#050409;color:var(--muted);text-align:center}
+footer strong{color:var(--texto)}
+#tela-neutra{display:none;position:fixed;inset:0;z-index:100;background:#fff;color:#222;padding:2rem 1rem;font-family:Arial,sans-serif}
+#tela-neutra .busca{max-width:640px;margin:12vh auto 0;text-align:center}
+#tela-neutra h2{font-weight:400;font-size:2rem;color:#444}
+#tela-neutra input{width:100%;padding:.8rem;border:1px solid #ccc;border-radius:999px;color:#222;background:#fff}
+#tela-neutra button{margin-top:1.2rem;background:#f3f3f3;border:1px solid #ddd;border-radius:.4rem;padding:.55rem 1rem;color:#333;cursor:pointer}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<div class="barra-emergencia">
+  <span class="marca">🛡️ Cadastro de Stalker</span>
+  <nav aria-label="Emergência e saída rápida">
+    <a class="btn btn-perigo" href="tel:190">🚨 190</a>
+    <a class="btn" href="tel:180">180</a>
+    <button class="btn btn-sair" type="button" data-sair>Saída rápida</button>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="dentro">
+    <span class="selo">Denúncia protegida • ajuda mediada • casos anonimizados</span>
+    <h1>Cadastro<br>de <span class="destaque">Stalker</span></h1>
+    <p class="subtitulo">Você não está só.</p>
+    <p>Se alguém vigia sua casa, suas redes sociais, segue você ou já abordou você em público, registre o comportamento aqui. O nome do perseguidor é opcional. Sua denúncia vai <strong>cifrada para a moderação</strong> — não vai em texto puro para a lista pública.</p>
+    <div class="acoes">
+      <a class="btn btn-primario" href="#denunciar" data-abrir-aba="denunciar">Cadastrar perseguição</a>
+      <a class="btn" href="#ajudar" data-abrir-aba="ajudar">Oferecer ajuda</a>
+      <a class="btn" href="#casos" data-abrir-aba="casos">Ver casos públicos</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="aviso aviso-vermelho" role="alert">
+    <strong>Perigo imediato: ligue 190.</strong> Violência contra a mulher: <strong>180</strong>.
+    Este site <strong>não substitui boletim de ocorrência</strong>, medida protetiva nem atendimento de emergência.
+    Guarde provas com data e hora — prints, áudios, fotos e nomes de testemunhas — e procure uma delegacia ou a Defensoria Pública.
+  </div>
+  <div class="aviso">
+    <strong>Como a proteção funciona, sem promessa falsa:</strong> denúncia e oferta de ajuda são cifradas no seu aparelho para a chave pública da moderação.
+    Nos espelhos públicos ficam só metadados mínimos e o conteúdo embaralhado; horário e tipo do registro são visíveis.
+    Paste público cifrado <strong>não tem exclusão garantida</strong>. Não escreva endereço exato, CPF, placa ou senha em nenhum campo.
+  </div>
+  <p id="status-geral" class="status" role="status"></p>
+
+  <div class="abas" role="tablist" aria-label="Áreas do site">
+    <button class="btn aba" type="button" role="tab" aria-selected="true" data-aba="denunciar">Denunciar</button>
+    <button class="btn aba" type="button" role="tab" aria-selected="false" data-aba="ajudar">Oferecer ajuda</button>
+    <button class="btn aba" type="button" role="tab" aria-selected="false" data-aba="casos">Casos públicos</button>
+    <button class="btn aba" type="button" role="tab" aria-selected="false" data-aba="moderacao">Moderação</button>
+  </div>
+
+  <section class="painel ativo" id="denunciar" aria-labelledby="titulo-denunciar">
+    <h2 id="titulo-denunciar">Cadastrar o perseguidor</h2>
+    <p class="muted">Preencha só o que você quiser e souber. Nome, cidade, bairro e contato são opcionais. O relato fica cifrado para a moderação e nunca entra na lista pública.</p>
+    <p class="aviso aviso-moderacao-inativa oculto"><strong>A moderação ainda está sendo ativada.</strong> Por segurança, este formulário não envia nada até a chave pública da moderação ser configurada no site. Em emergência, ligue 190; violência contra a mulher, 180.</p>
+    <form id="form-denuncia" novalidate>
+      <div class="grade grade-2">
+        <div>
+          <label class="campo" for="d-nome">Nome ou apelido do perseguidor (opcional)</label>
+          <input id="d-nome" name="nomePerseguidor" type="text" maxlength="80" autocomplete="off" placeholder="Pode deixar em branco">
+        </div>
+        <div>
+          <label class="campo" for="d-relacao">Relação com você</label>
+          <select id="d-relacao" name="relacao">
+            <option value="">Prefiro não dizer</option>
+            <option>Ex-parceiro(a)</option><option>Parceiro(a) atual</option><option>Familiar</option>
+            <option>Conhecido(a)</option><option>Colega de trabalho/escola</option><option>Vizinho(a)</option>
+            <option>Desconhecido(a)</option><option>Outro</option>
+          </select>
+        </div>
+        <div>
+          <label class="campo" for="d-desde">Desde quando acontece?</label>
+          <input id="d-desde" name="desdeQuando" type="text" maxlength="40" placeholder="Ex.: há 3 meses, desde janeiro">
+        </div>
+        <div>
+          <label class="campo" for="d-frequencia">Frequência</label>
+          <select id="d-frequencia" name="frequencia">
+            <option value="">Prefiro não dizer</option>
+            <option>Uma vez</option><option>Algumas vezes</option><option>Toda semana</option>
+            <option>Quase todo dia</option><option>Todo dia / várias vezes ao dia</option>
+          </select>
+        </div>
+        <div>
+          <label class="campo" for="d-risco">Risco que você percebe agora</label>
+          <select id="d-risco" name="risco">
+            <option value="">Prefiro não dizer</option>
+            <option>Baixo</option><option>Médio</option><option>Alto</option><option>Imediato — estou em perigo</option>
+          </select>
+        </div>
+        <div>
+          <label class="campo" for="d-bo">Boletim de ocorrência / medida protetiva</label>
+          <select id="d-bo" name="boMedida">
+            <option value="">Prefiro não dizer</option>
+            <option>Não fiz</option><option>Já fiz boletim de ocorrência</option>
+            <option>Tenho medida protetiva</option><option>Estou providenciando</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Comportamentos do perseguidor</h3>
+      <p class="muted">Marque tudo que já aconteceu.</p>
+      <div id="d-comportamentos"></div>
+
+      <fieldset>
+        <legend>Que tipo de ajuda você pede?</legend>
+        <div class="opcoes" id="d-ajuda"></div>
+      </fieldset>
+
+      <label class="campo" for="d-personalidade">Descreva a personalidade / jeito do perseguidor (opcional)</label>
+      <textarea id="d-personalidade" name="personalidade" maxlength="1000" placeholder="Ex.: ciumento, controlador, não aceita o fim, muda de humor de repente... Não escreva endereço nem telefone."></textarea>
+
+      <label class="campo" for="d-relato">Relato do que aconteceu (opcional, cifrado)</label>
+      <textarea id="d-relato" name="relato" maxlength="4000" placeholder="Conte com suas palavras. Evite endereço exato, CPF, placa e senhas."></textarea>
+
+      <div class="grade grade-2">
+        <div>
+          <label class="campo" for="d-cidade">Cidade (opcional)</label>
+          <input id="d-cidade" name="cidade" type="text" maxlength="60" autocomplete="off">
+        </div>
+        <div>
+          <label class="campo" for="d-bairro">Bairro genérico (opcional)</label>
+          <input id="d-bairro" name="bairro" type="text" maxlength="60" autocomplete="off" placeholder="Sem rua e sem número">
+        </div>
+      </div>
+      <label class="consentimento">
+        <input id="d-autoriza-local" type="checkbox">
+        <span>Autorizo mostrar só minha cidade/bairro genéricos num caso público anonimizado, se a moderação publicar. Sem meu nome, sem nome do perseguidor e sem relato.</span>
+      </label>
+
+      <label class="campo" for="d-contato">Seu contato para a moderação (opcional, privado e cifrado)</label>
+      <input id="d-contato" name="contato" type="text" maxlength="120" autocomplete="off" placeholder="E-mail ou telefone — só se for seguro para você">
+      <p class="muted">Se o perseguidor tem acesso ao seu aparelho ou às suas contas, não deixe contato. Use um aparelho seguro.</p>
+
+      <label class="consentimento">
+        <input id="d-consentimento" type="checkbox" required>
+        <span>Entendo que o registro cifrado fica espelhado publicamente, que horário/tipo são visíveis, que a exclusão não é garantida e que isto não substitui boletim de ocorrência.</span>
+      </label>
+      <button class="btn btn-primario" id="d-enviar" type="submit">Enviar denúncia cifrada</button>
+      <p class="status" id="d-status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="painel" id="ajudar" aria-labelledby="titulo-ajudar">
+    <h2 id="titulo-ajudar">Oferecer ajuda</h2>
+    <p class="muted">Sua oferta vai cifrada para a moderação, que faz a ponte com segurança. Seu contato não aparece publicamente e ninguém deve procurar a vítima ou o perseguidor por conta própria.</p>
+    <p class="aviso aviso-moderacao-inativa oculto"><strong>A moderação ainda está sendo ativada.</strong> Por segurança, este formulário não envia nada até a chave pública da moderação ser configurada no site.</p>
+    <form id="form-ajuda" novalidate>
+      <input id="a-caso" type="hidden" value="">
+      <p class="aviso aviso-ok oculto" id="a-caso-aviso"></p>
+      <div class="grade grade-2">
+        <div>
+          <label class="campo" for="a-nome">Seu nome ou apelido (opcional)</label>
+          <input id="a-nome" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div>
+          <label class="campo" for="a-contato">Seu contato para a moderação (privado e cifrado)</label>
+          <input id="a-contato" type="text" maxlength="120" autocomplete="off" placeholder="E-mail ou telefone" required>
+        </div>
+        <div>
+          <label class="campo" for="a-cidade">Cidade (opcional)</label>
+          <input id="a-cidade" type="text" maxlength="60" autocomplete="off">
+        </div>
+        <div>
+          <label class="campo" for="a-bairro">Bairro genérico (opcional)</label>
+          <input id="a-bairro" type="text" maxlength="60" autocomplete="off">
+        </div>
+      </div>
+      <fieldset>
+        <legend>Como você pode ajudar?</legend>
+        <div class="opcoes" id="a-tipos"></div>
+      </fieldset>
+      <label class="campo" for="a-disponibilidade">Disponibilidade (opcional)</label>
+      <input id="a-disponibilidade" type="text" maxlength="160" placeholder="Ex.: noites e fins de semana, só online, posso acompanhar à delegacia">
+      <label class="campo" for="a-mensagem">Mensagem para a moderação (opcional, cifrada)</label>
+      <textarea id="a-mensagem" maxlength="1000" placeholder="Conte sua experiência ou limite. Não prometa o que não pode cumprir."></textarea>
+      <label class="consentimento">
+        <input id="a-consentimento" type="checkbox" required>
+        <span>Entendo que a ajuda é mediada pela moderação, que meu contato fica cifrado, que o registro espelhado não tem exclusão garantida e que não devo confrontar o perseguidor.</span>
+      </label>
+      <button class="btn btn-primario" id="a-enviar" type="submit">Enviar oferta de ajuda cifrada</button>
+      <p class="status" id="a-status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="painel" id="casos" aria-labelledby="titulo-casos">
+    <h2 id="titulo-casos">Casos públicos anonimizados</h2>
+    <p class="muted">Só aparecem casos publicados e <strong>assinados pela moderação</strong>, com assinatura conferida neste aparelho. Sem nome da vítima, sem nome do perseguidor, sem contato e sem relato. Assinatura prova que a moderação publicou — não prova sozinha que cada fato é verdade.</p>
+    <div class="grade grade-2">
+      <div>
+        <label class="campo" for="filtro-comportamento">Filtrar por comportamento</label>
+        <select id="filtro-comportamento"><option value="">Todos</option></select>
+      </div>
+      <div>
+        <label class="campo" for="filtro-cidade">Filtrar por cidade/bairro</label>
+        <input id="filtro-cidade" type="text" maxlength="60" placeholder="Digite para filtrar">
+      </div>
+    </div>
+    <p class="status" id="casos-status" role="status">Procurando casos assinados…</p>
+    <div class="casos" id="lista-casos"></div>
+  </section>
+
+  <section class="painel" id="moderacao" aria-labelledby="titulo-moderacao">
+    <h2 id="titulo-moderacao">Moderação</h2>
+    <p class="muted">Área de quem cuida do site. A chave privada fica <strong>só neste navegador</strong> (localStorage). Nunca cole a chave privada nem o código de backup em conversa pública, repositório ou rede social.</p>
+    <p class="status" id="m-status" role="status"></p>
+
+    <h3>1. Identidade da moderação</h3>
+    <div class="linha-botoes">
+      <button class="btn btn-primario" type="button" id="m-gerar">Gerar identidade de moderação</button>
+      <button class="btn" type="button" id="m-mostrar-backup">Mostrar código de backup</button>
+      <button class="btn" type="button" id="m-apagar">Apagar identidade deste navegador</button>
+    </div>
+    <label class="campo" for="m-backup">Código de backup — guarde fora do aparelho, em lugar seguro</label>
+    <textarea class="codigo" id="m-backup" readonly placeholder="Gere ou importe a identidade, depois toque em “Mostrar código de backup”."></textarea>
+    <div class="linha-botoes"><button class="btn" type="button" id="m-copiar-backup">Copiar backup</button></div>
+
+    <label class="campo" for="m-config">Trecho público para configurar o site — envie este trecho ao Muse para commitar</label>
+    <textarea class="codigo" id="m-config" readonly placeholder="As chaves públicas aparecem aqui depois de gerar/importar a identidade."></textarea>
+    <div class="linha-botoes"><button class="btn" type="button" id="m-copiar-config">Copiar configuração pública</button></div>
+
+    <label class="campo" for="m-importar">Importar código de backup</label>
+    <textarea class="codigo" id="m-importar" placeholder="Cole aqui o código de backup guardado. Ele contém chaves privadas: faça isso só no seu aparelho."></textarea>
+    <div class="linha-botoes"><button class="btn" type="button" id="m-importar-btn">Importar backup</button></div>
+
+    <h3>2. Envelopes recebidos</h3>
+    <p class="muted">Com a identidade certa e a configuração pública já commitada, os envelopes cifrados recebidos dos brokers são decifrados localmente aqui. Nada decifrado sai deste aparelho.</p>
+    <div class="linha-botoes">
+      <button class="btn" type="button" id="m-atualizar">Atualizar / decifrar recebidos</button>
+    </div>
+    <div id="m-recebidos"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Site criado por Julio Cesar Campos Machado</strong></p>
+  <p>
+    <a href="https://www.linkedin.com/in/juliocamposmachado" rel="noopener">LinkedIn</a> ·
+    <a href="mailto:juliocamposmachado@gmail.com">juliocamposmachado@gmail.com</a> ·
+    <a href="https://wa.me/5511970603441" rel="noopener">WhatsApp público +55 11 97060-3441</a> ·
+    <a href="https://likelook.wixsite.com/solutions" rel="noopener">Like Look Solutions</a>
+  </p>
+  <p>Sem banco central: registros cifrados/assinados espelhados em paste público e brokers MQTT públicos. Em perigo imediato, ligue 190.</p>
+</footer>
+
+<div id="tela-neutra" aria-hidden="true">
+  <div class="busca">
+    <h2>Busca</h2>
+    <input type="text" placeholder="Pesquisar" aria-label="Pesquisar">
+    <br><button type="button" id="voltar-site">Voltar</button>
+  </div>
+</div>
+
+<script id="stalker-core">
+"use strict";
+/* Cadastro de Stalker — Paste-Database no padrão SALVE, sem banco central.
+   Denúncia/ajuda: envelope cifrado (ECDH efêmero P-256 + HKDF + AES-GCM)
+   para a chave pública da moderação. No espelho público (envs.sh) e no
+   índice MQTT retained vão só metadados mínimos + conteúdo cifrado.
+   Caso público: registro anonimizado assinado pela moderação (ECDSA P-256);
+   a página só exibe depois de verificar a assinatura com a chave abaixo. */
+const STALKER = (() => {
+  /* Bootstrap: depois que o Julio gerar a identidade na aba Moderação,
+     colar aqui o trecho público mostrado na página, neste formato:
+     const MODERACAO_PUB = { nome:"moderacao", ecdhPub:{...JWK...}, ecdsaPub:{...JWK...} };
+     Enquanto for null, os formulários NÃO enviam nada. */
+  const MODERACAO_PUB = null;
+
+  const APP = "cadastro-stalker";
+  const TOPICO = "cadastro-stalker/v1";
+  const BROKERS = ["wss://test.mosquitto.org:8081/mqtt", "wss://broker.emqx.io:8084/mqtt"];
+  const enc = new TextEncoder(), dec = new TextDecoder();
+
+  const GRUPOS_COMPORTAMENTO = [
+    { grupo: "Vigilância", itens: [
+      ["vigia-casa", "Vigia sua casa"],
+      ["vigia-redes", "Vigia suas redes sociais"],
+      ["segue-trajeto", "Segue você no trajeto"],
+      ["aparece-trabalho-escola", "Aparece no seu trabalho/escola"],
+      ["contas-falsas", "Usa contas falsas para observar/falar com você"],
+      ["rastreia-localizacao", "Rastreia sua localização"]
+    ]},
+    { grupo: "Contato indesejado", itens: [
+      ["mensagens-repetidas", "Mensagens repetidas mesmo sem resposta"],
+      ["ligacoes", "Ligações repetidas"],
+      ["presentes-indesejados", "Presentes indesejados"],
+      ["abordou-publico", "Já abordou você em público"],
+      ["espera-saida", "Espera você na saída de algum lugar"]
+    ]},
+    { grupo: "Intimidação", itens: [
+      ["ameacas", "Ameaças"],
+      ["chantagem", "Chantagem"],
+      ["difamacao", "Difamação / espalha mentiras sobre você"],
+      ["danificou-bens", "Danificou seus bens"],
+      ["ameaca-familiares", "Ameaça familiares ou pessoas próximas"]
+    ]},
+    { grupo: "Controle", itens: [
+      ["ciume-controlador", "Ciúme / comportamento controlador"],
+      ["nao-aceita-fim", "Não aceita o fim do relacionamento/contato"],
+      ["isolava-vitima", "Isolava você de amigos e família"]
+    ]},
+    { grupo: "Escalada", itens: [
+      ["aumentou-frequencia", "Aumentou a frequência recentemente"],
+      ["sabe-rotina", "Sabe sua rotina e horários"],
+      ["acesso-senhas", "Tem ou teve acesso às suas senhas/contas"]
+    ]}
+  ];
+  const COMPORTAMENTOS = GRUPOS_COMPORTAMENTO.flatMap(g => g.itens);
+  const ROTULO_COMPORTAMENTO = Object.fromEntries(COMPORTAMENTOS);
+  const TIPOS_AJUDA = [
+    ["escuta", "Escuta e acompanhamento"],
+    ["juridico", "Orientação jurídica"],
+    ["psicologico", "Apoio psicológico"],
+    ["transporte", "Transporte / acompanhar a delegacia"],
+    ["abrigo", "Abrigo temporário"],
+    ["seguranca-digital", "Segurança digital"],
+    ["testemunha", "Testemunha"]
+  ];
+  const ROTULO_AJUDA = Object.fromEntries(TIPOS_AJUDA);
+
+  function b64(buf) {
+    const bytes = new Uint8Array(buf); let s = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function unb64(s) {
+    if (typeof s !== "string" || s.length > 60000 || !/^[A-Za-z0-9+/=]+$/.test(s)) throw new Error("base64 inválido");
+    return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  }
+  function canon(o) {
+    if (o === null || typeof o !== "object") return JSON.stringify(o);
+    if (Array.isArray(o)) return "[" + o.map(canon).join(",") + "]";
+    return "{" + Object.keys(o).sort().map(k => JSON.stringify(k) + ":" + canon(o[k])).join(",") + "}";
+  }
+  function canonAssinavel(rec) {
+    const c = {};
+    for (const k of Object.keys(rec)) if (k !== "assinatura" && k !== "hash" && k !== "espelhos") c[k] = rec[k];
+    return canon(c);
+  }
+  async function sha256hex(s) {
+    const h = await crypto.subtle.digest("SHA-256", enc.encode(s));
+    return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  function novoId() {
+    const a = crypto.getRandomValues(new Uint8Array(9));
+    return Date.now().toString(36) + "-" + [...a].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  function novoCodigoCaso() {
+    const a = crypto.getRandomValues(new Uint8Array(4));
+    return "CASO-" + [...a].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+  }
+  const ehTexto = (v, max, obrigatorio) =>
+    typeof v === "string" && v.length <= max && (!obrigatorio || v.trim().length > 0);
+  function listaValida(v, rotulos, max) {
+    return Array.isArray(v) && v.length <= max &&
+      v.every(x => typeof x === "string" && Object.prototype.hasOwnProperty.call(rotulos, x)) &&
+      new Set(v).size === v.length;
+  }
+  function jwkPublicaValida(jwk) {
+    return !!jwk && typeof jwk === "object" && jwk.kty === "EC" && jwk.crv === "P-256" &&
+      typeof jwk.x === "string" && /^[A-Za-z0-9_-]{40,50}$/.test(jwk.x) &&
+      typeof jwk.y === "string" && /^[A-Za-z0-9_-]{40,50}$/.test(jwk.y) && !jwk.d;
+  }
+  function espelhosValidos(v) {
+    return Array.isArray(v) && v.length <= 3 &&
+      v.every(u => typeof u === "string" && u.length <= 300 && /^https:\/\/envs\.sh\/[A-Za-z0-9._~/-]+$/.test(u));
+  }
+
+  function validarDenuncia(p) {
+    return !!p && typeof p === "object" && p.tipo === "denuncia" &&
+      ehTexto(p.nomePerseguidor || "", 80) && ehTexto(p.personalidade || "", 1000) &&
+      ehTexto(p.relato || "", 4000) && ehTexto(p.relacao || "", 60) &&
+      ehTexto(p.desdeQuando || "", 40) && ehTexto(p.frequencia || "", 60) &&
+      ehTexto(p.risco || "", 60) && ehTexto(p.boMedida || "", 80) &&
+      ehTexto(p.cidade || "", 60) && ehTexto(p.bairro || "", 60) &&
+      ehTexto(p.contato || "", 120) && typeof p.autorizaLocal === "boolean" &&
+      listaValida(p.comportamentos, ROTULO_COMPORTAMENTO, COMPORTAMENTOS.length) &&
+      listaValida(p.ajudaPedida, ROTULO_AJUDA, TIPOS_AJUDA.length);
+  }
+  function validarAjuda(p) {
+    return !!p && typeof p === "object" && p.tipo === "ajuda" &&
+      ehTexto(p.nome || "", 80) && ehTexto(p.contato || "", 120, true) &&
+      ehTexto(p.cidade || "", 60) && ehTexto(p.bairro || "", 60) &&
+      ehTexto(p.disponibilidade || "", 160) && ehTexto(p.mensagem || "", 1000) &&
+      ehTexto(p.casoCodigo || "", 24) &&
+      listaValida(p.tiposAjuda, ROTULO_AJUDA, TIPOS_AJUDA.length) && p.tiposAjuda.length > 0;
+  }
+  function validarEnvelope(rec) {
+    try {
+      return !!rec && typeof rec === "object" && rec.v === 1 && rec.app === APP &&
+        (rec.tipo === "denuncia" || rec.tipo === "ajuda") &&
+        typeof rec.id === "string" && /^[a-z0-9-]{8,64}$/.test(rec.id) &&
+        typeof rec.ts === "number" && rec.ts > 1577836800000 && rec.ts < 4102444800000 &&
+        jwkPublicaValida(rec.eph) && unb64(rec.iv).length === 12 &&
+        typeof rec.ct === "string" && rec.ct.length >= 24 && rec.ct.length <= 30000 &&
+        espelhosValidos(rec.espelhos || []);
+    } catch (e) { return false; }
+  }
+  function validarCasoPublico(rec) {
+    return !!rec && typeof rec === "object" && rec.v === 1 && rec.app === APP &&
+      rec.tipo === "caso-publico" &&
+      typeof rec.id === "string" && /^[a-z0-9-]{8,64}$/.test(rec.id) &&
+      typeof rec.codigo === "string" && /^[A-Z0-9-]{4,24}$/.test(rec.codigo) &&
+      typeof rec.ts === "number" && rec.ts > 1577836800000 && rec.ts < 4102444800000 &&
+      listaValida(rec.comportamentos, ROTULO_COMPORTAMENTO, COMPORTAMENTOS.length) &&
+      listaValida(rec.ajudaPedida, ROTULO_AJUDA, TIPOS_AJUDA.length) &&
+      ehTexto(rec.cidade || "", 60) && ehTexto(rec.bairro || "", 60) &&
+      typeof rec.hash === "string" && /^[0-9a-f]{64}$/.test(rec.hash) &&
+      typeof rec.assinatura === "string" && rec.assinatura.length <= 200 &&
+      espelhosValidos(rec.espelhos || []);
+  }
+
+  async function criarIdentidade(nome) {
+    nome = (nome || "moderacao").replace(/^@/, "").toLowerCase().trim();
+    if (!/^[a-z0-9_]{3,30}$/.test(nome)) throw new Error("nome inválido");
+    const ecdh = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+    const ecdsa = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    return { nome,
+      ecdhPriv: await crypto.subtle.exportKey("jwk", ecdh.privateKey),
+      ecdhPub: await crypto.subtle.exportKey("jwk", ecdh.publicKey),
+      ecdsaPriv: await crypto.subtle.exportKey("jwk", ecdsa.privateKey),
+      ecdsaPub: await crypto.subtle.exportKey("jwk", ecdsa.publicKey) };
+  }
+  const impEcdhPub = jwk => crypto.subtle.importKey("jwk", jwk, { name: "ECDH", namedCurve: "P-256" }, true, []);
+  const impEcdhPriv = jwk => crypto.subtle.importKey("jwk", jwk, { name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const impEcdsaPub = jwk => crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, true, ["verify"]);
+  const impEcdsaPriv = jwk => crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, true, ["sign"]);
+
+  function identidadeValida(ident) {
+    return !!ident && typeof ident === "object" && ident.nome === "moderacao" &&
+      jwkPublicaValida(ident.ecdhPub) && jwkPublicaValida(ident.ecdsaPub) &&
+      !!ident.ecdhPriv && typeof ident.ecdhPriv.d === "string" &&
+      !!ident.ecdsaPriv && typeof ident.ecdsaPriv.d === "string";
+  }
+  function codificarBackup(ident) {
+    if (!identidadeValida(ident)) throw new Error("identidade inválida");
+    return b64(enc.encode(JSON.stringify(ident)));
+  }
+  function decodificarBackup(texto) {
+    const ident = JSON.parse(dec.decode(unb64(String(texto || "").trim())));
+    if (!identidadeValida(ident)) throw new Error("backup inválido");
+    return ident;
+  }
+  function trechoConfiguracao(ident) {
+    if (!identidadeValida(ident)) throw new Error("identidade inválida");
+    const pub = jwk => ({ kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y });
+    return "const MODERACAO_PUB = " + JSON.stringify(
+      { nome: ident.nome, ecdhPub: pub(ident.ecdhPub), ecdsaPub: pub(ident.ecdsaPub) }, null, 2) + ";";
+  }
+  function identidadeConfereConfig(ident, config) {
+    config = config === undefined ? MODERACAO_PUB : config;
+    return !!config && identidadeValida(ident) &&
+      ident.ecdhPub.x === config.ecdhPub.x && ident.ecdhPub.y === config.ecdhPub.y &&
+      ident.ecdsaPub.x === config.ecdsaPub.x && ident.ecdsaPub.y === config.ecdsaPub.y;
+  }
+
+  async function chaveEnvelope(privJwk, pubJwk, tipo, id) {
+    const bits = await crypto.subtle.deriveBits(
+      { name: "ECDH", public: await impEcdhPub(pubJwk) }, await impEcdhPriv(privJwk), 256);
+    const hk = await crypto.subtle.importKey("raw", bits, "HKDF", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "HKDF", hash: "SHA-256", salt: enc.encode("CADASTRO-STALKER-v1"),
+        info: enc.encode(APP + ":" + tipo + ":" + id) },
+      hk, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  function aadEnvelope(rec) {
+    return enc.encode(canon({ v: rec.v, app: rec.app, tipo: rec.tipo, id: rec.id, ts: rec.ts, eph: rec.eph }));
+  }
+  async function cifrarEnvelope(tipo, payload, moderacaoPub) {
+    moderacaoPub = moderacaoPub === undefined ? MODERACAO_PUB : moderacaoPub;
+    if (!moderacaoPub || !jwkPublicaValida(moderacaoPub.ecdhPub))
+      throw new Error("moderação ainda não configurada");
+    if (tipo === "denuncia" && !validarDenuncia(payload)) throw new Error("denúncia inválida");
+    if (tipo === "ajuda" && !validarAjuda(payload)) throw new Error("oferta de ajuda inválida");
+    if (tipo !== "denuncia" && tipo !== "ajuda") throw new Error("tipo inválido");
+    const efemero = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+    const ephPriv = await crypto.subtle.exportKey("jwk", efemero.privateKey);
+    const ephPub = await crypto.subtle.exportKey("jwk", efemero.publicKey);
+    const rec = { v: 1, app: APP, tipo, id: novoId(), ts: Date.now(),
+      eph: { kty: ephPub.kty, crv: ephPub.crv, x: ephPub.x, y: ephPub.y }, iv: "", ct: "", espelhos: [] };
+    const chave = await chaveEnvelope(ephPriv, moderacaoPub.ecdhPub, tipo, rec.id);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv, additionalData: aadEnvelope(rec) }, chave, enc.encode(JSON.stringify(payload)));
+    rec.iv = b64(iv); rec.ct = b64(ct);
+    if (!validarEnvelope(rec)) throw new Error("envelope gerado inválido");
+    return rec;
+  }
+  async function decifrarEnvelope(rec, ident) {
+    if (!validarEnvelope(rec)) throw new Error("envelope malformado");
+    if (!identidadeValida(ident)) throw new Error("identidade de moderação inválida");
+    const chave = await chaveEnvelope(ident.ecdhPriv, rec.eph, rec.tipo, rec.id);
+    const texto = dec.decode(await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: unb64(rec.iv), additionalData: aadEnvelope(rec) }, chave, unb64(rec.ct)));
+    const payload = JSON.parse(texto);
+    if (rec.tipo === "denuncia" && !validarDenuncia(payload)) throw new Error("conteúdo da denúncia inválido");
+    if (rec.tipo === "ajuda" && !validarAjuda(payload)) throw new Error("conteúdo da ajuda inválido");
+    return payload;
+  }
+
+  async function assinarCaso(ident, rec) {
+    if (!identidadeValida(ident)) throw new Error("identidade de moderação inválida");
+    rec.v = 1; rec.app = APP; rec.tipo = "caso-publico";
+    rec.id = rec.id || novoId(); rec.ts = rec.ts || Date.now(); rec.espelhos = rec.espelhos || [];
+    rec.hash = await sha256hex(canonAssinavel(rec));
+    const chave = await impEcdsaPriv(ident.ecdsaPriv);
+    rec.assinatura = b64(await crypto.subtle.sign(
+      { name: "ECDSA", hash: "SHA-256" }, chave, enc.encode(canonAssinavel(rec))));
+    if (!validarCasoPublico(rec)) throw new Error("caso público inválido");
+    return rec;
+  }
+  async function verificarCaso(rec, moderacaoPub) {
+    moderacaoPub = moderacaoPub === undefined ? MODERACAO_PUB : moderacaoPub;
+    try {
+      if (!moderacaoPub || !jwkPublicaValida(moderacaoPub.ecdsaPub)) return false;
+      if (!validarCasoPublico(rec)) return false;
+      if (rec.hash !== await sha256hex(canonAssinavel(rec))) return false;
+      const chave = await impEcdsaPub(moderacaoPub.ecdsaPub);
+      return await crypto.subtle.verify(
+        { name: "ECDSA", hash: "SHA-256" }, chave, unb64(rec.assinatura), enc.encode(canonAssinavel(rec)));
+    } catch (e) { return false; }
+  }
+
+  /* Paste-Database: espelho em paste público (envs.sh), padrão SALVE.
+     Só recebe registro já cifrado (envelope) ou caso público assinado. */
+  async function espelharPaste(rec) {
+    let ultimoErro;
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      try {
+        const fd = new FormData();
+        fd.append("file", new Blob([JSON.stringify(rec)], { type: "application/json" }), rec.tipo + "-" + rec.id + ".json");
+        fd.append("secret", "");
+        const r = await fetch("https://envs.sh", { method: "POST", body: fd });
+        if (!r.ok) throw new Error("envs.sh " + r.status);
+        const url = (await r.text()).trim();
+        if (!/^https:\/\/envs\.sh\/[A-Za-z0-9._~/-]+$/.test(url)) throw new Error("URL de espelho inválida");
+        return url;
+      } catch (e) { ultimoErro = e; await new Promise(r => setTimeout(r, 1200)); }
+    }
+    throw ultimoErro;
+  }
+
+  /* MQTT 3.1.1 mínimo (QoS 0, retained) sobre WebSocket, padrão SALVE */
+  function mqttPacote(tipo, corpo) {
+    const cab = [tipo]; let n = corpo.length;
+    do { let b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 0x80; cab.push(b); } while (n > 0);
+    return new Uint8Array([...cab, ...corpo]);
+  }
+  const mqttStr = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+  function conectarBroker(url, aoReceber) {
+    return new Promise((resolve, reject) => {
+      const ws = new WebSocket(url, ["mqtt"]); ws.binaryType = "arraybuffer";
+      let pronto = false, buf = new Uint8Array(0);
+      const fila = [];
+      const api = { url, ws,
+        publicar(topico, texto, retido) {
+          const corpo = [...mqttStr(topico), ...enc.encode(texto)];
+          const pkt = mqttPacote(retido === false ? 0x30 : 0x31, corpo);
+          if (pronto) ws.send(pkt); else fila.push(pkt);
+        },
+        fechar() { try { ws.close(); } catch (e) {} } };
+      const timer = setTimeout(() => { if (!pronto) { try { ws.close(); } catch (e) {} reject(new Error("broker timeout " + url)); } }, 12000);
+      ws.onopen = () => {
+        const cid = "stalker-" + Math.random().toString(36).slice(2, 12);
+        const corpo = [...mqttStr("MQTT"), 4, 0x02, 0, 60, ...mqttStr(cid)];
+        ws.send(mqttPacote(0x10, corpo));
+      };
+      ws.onmessage = ev => {
+        buf = new Uint8Array([...buf, ...new Uint8Array(ev.data)]);
+        while (buf.length >= 2) {
+          let mult = 1, len = 0, i = 1, completo = false;
+          while (i < buf.length) { const b = buf[i++]; len += (b & 127) * mult; mult *= 128; if (!(b & 128)) { completo = true; break; } }
+          if (!completo || buf.length < i + len) break;
+          const bufTipo = buf[0], tipo = buf[0] >> 4, corpo = buf.slice(i, i + len); buf = buf.slice(i + len);
+          if (tipo === 2) {
+            pronto = true; clearTimeout(timer);
+            ws.send(mqttPacote(0x82, [0, 1, ...mqttStr(TOPICO + "/#"), 0]));
+            fila.forEach(p => ws.send(p)); fila.length = 0;
+            api.ping = setInterval(() => { try { ws.send(new Uint8Array([0xC0, 0])); } catch (e) {} }, 30000);
+            resolve(api);
+          } else if (tipo === 3) {
+            const tl = (corpo[0] << 8) | corpo[1];
+            if (2 + tl > corpo.length) continue;
+            const topico = dec.decode(corpo.slice(2, 2 + tl));
+            const texto = dec.decode(corpo.slice(2 + tl));
+            if (texto.length > 60000) continue;
+            try { aoReceber(topico, JSON.parse(texto), !!(bufTipo & 1)); } catch (e) {}
+          }
+        }
+      };
+      ws.onerror = () => { if (!pronto) { clearTimeout(timer); reject(new Error("broker erro " + url)); } };
+      ws.onclose = () => { if (api.ping) clearInterval(api.ping); if (api.aoFechar) api.aoFechar(); };
+    });
+  }
+  let conexoes = [], aoRegistro = null;
+  async function conectar(aoReceber) {
+    aoRegistro = aoReceber;
+    const resultados = await Promise.allSettled(BROKERS.map(u => conectarBroker(u, (t, r, ret) => aoRegistro && aoRegistro(t, r, ret))));
+    conexoes = resultados.filter(r => r.status === "fulfilled").map(r => r.value);
+    conexoes.forEach(c => {
+      c.aoFechar = () => {
+        conexoes = conexoes.filter(x => x !== c);
+        setTimeout(() => {
+          conectarBroker(c.url, (t, r, ret) => aoRegistro && aoRegistro(t, r, ret))
+            .then(nova => { nova.aoFechar = c.aoFechar; conexoes.push(nova); })
+            .catch(() => {});
+        }, 5000);
+      };
+    });
+    if (!conexoes.length) throw new Error("nenhum broker público respondeu");
+    return conexoes.length;
+  }
+  const topicoDe = rec => TOPICO + "/" + rec.tipo + "/" + rec.id;
+  async function publicarRegistro(rec) {
+    if (!(validarEnvelope(rec) || validarCasoPublico(rec))) throw new Error("registro inválido para publicar");
+    let espelho = null;
+    try { espelho = await espelharPaste(rec); rec.espelhos = [espelho]; } catch (e) { /* segue só nos brokers */ }
+    if (!conexoes.length) await conectar(aoRegistro || (() => {}));
+    const texto = JSON.stringify(rec);
+    conexoes.forEach(c => c.publicar(topicoDe(rec), texto, true));
+    if (aoRegistro) aoRegistro(topicoDe(rec), rec, false);
+    return { rec, espelho, brokers: conexoes.length };
+  }
+
+  return { MODERACAO_PUB, APP, TOPICO, BROKERS, GRUPOS_COMPORTAMENTO, COMPORTAMENTOS,
+    ROTULO_COMPORTAMENTO, TIPOS_AJUDA, ROTULO_AJUDA, criarIdentidade, identidadeValida,
+    codificarBackup, decodificarBackup, trechoConfiguracao, identidadeConfereConfig,
+    cifrarEnvelope, decifrarEnvelope, assinarCaso, verificarCaso, validarDenuncia,
+    validarAjuda, validarEnvelope, validarCasoPublico, espelharPaste, conectar,
+    publicarRegistro, novoId, novoCodigoCaso, canon };
+})();
+if (typeof module !== "undefined") module.exports = STALKER;
+</script>
+
+<script>
+"use strict";
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const MOD = STALKER.MODERACAO_PUB;
+  const CHAVE_LOCAL = "cadastro-stalker-moderacao-v1";
+  const registros = new Map();       // id -> registro recebido (envelope ou caso)
+  const casosVerificados = new Map(); // id -> caso-publico com assinatura válida
+  const decifrados = new Map();       // id -> payload decifrado localmente
+  let identidade = null;
+
+  function status(id, texto, classe) {
+    const el = $(id); if (!el) return;
+    el.textContent = texto || "";
+    el.className = "status" + (classe ? " " + classe : "");
+  }
+
+  /* ---------- saída rápida ---------- */
+  function sairRapido() {
+    $("tela-neutra").style.display = "block";
+    $("tela-neutra").setAttribute("aria-hidden", "false");
+    document.title = "Busca";
+    const campo = document.querySelector("#tela-neutra input");
+    if (campo) campo.focus();
+  }
+  document.querySelectorAll("[data-sair]").forEach(b => b.addEventListener("click", sairRapido));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") sairRapido(); });
+  $("voltar-site").addEventListener("click", () => {
+    $("tela-neutra").style.display = "none";
+    $("tela-neutra").setAttribute("aria-hidden", "true");
+    document.title = "Cadastro de Stalker — Você não está só";
+  });
+
+  /* ---------- abas ---------- */
+  function abrirAba(nome) {
+    document.querySelectorAll("[data-aba]").forEach(b =>
+      b.setAttribute("aria-selected", b.dataset.aba === nome ? "true" : "false"));
+    document.querySelectorAll("section.painel").forEach(s =>
+      s.classList.toggle("ativo", s.id === nome));
+  }
+  document.querySelectorAll("[data-aba]").forEach(b =>
+    b.addEventListener("click", () => abrirAba(b.dataset.aba)));
+  document.querySelectorAll("[data-abrir-aba]").forEach(a =>
+    a.addEventListener("click", () => abrirAba(a.dataset.abrirAba)));
+
+  /* ---------- caixas de seleção ---------- */
+  function htmlOpcoes(itens, nome, marcados) {
+    marcados = marcados || [];
+    return itens.map(([valor, rotulo]) =>
+      '<label class="opcao"><input type="checkbox" name="' + esc(nome) + '" value="' + esc(valor) + '"' +
+      (marcados.includes(valor) ? " checked" : "") + "><span>" + esc(rotulo) + "</span></label>").join("");
+  }
+  function montarComportamentos(container, nome, marcados) {
+    container.innerHTML = STALKER.GRUPOS_COMPORTAMENTO.map(g =>
+      "<fieldset><legend>" + esc(g.grupo) + '</legend><div class="opcoes">' +
+      htmlOpcoes(g.itens, nome, marcados) + "</div></fieldset>").join("");
+  }
+  montarComportamentos($("d-comportamentos"), "d-comportamento", []);
+  $("d-ajuda").innerHTML = htmlOpcoes(STALKER.TIPOS_AJUDA, "d-ajuda-tipo", []);
+  $("a-tipos").innerHTML = htmlOpcoes(STALKER.TIPOS_AJUDA, "a-tipo", []);
+  $("filtro-comportamento").innerHTML = '<option value="">Todos</option>' +
+    STALKER.COMPORTAMENTOS.map(([v, r]) => '<option value="' + esc(v) + '">' + esc(r) + "</option>").join("");
+  const marcados = nome =>
+    [...document.querySelectorAll('input[name="' + nome + '"]:checked')].map(i => i.value);
+  const valor = id => $(id).value.trim();
+
+  /* ---------- moderação ainda não configurada: não envia nada ---------- */
+  if (!MOD) {
+    document.querySelectorAll(".aviso-moderacao-inativa").forEach(el => el.classList.remove("oculto"));
+    $("d-enviar").disabled = true;
+    $("a-enviar").disabled = true;
+    status("casos-status", "A moderação ainda está sendo ativada: nenhum caso público pode ser verificado por enquanto.");
+  }
+
+  /* ---------- envio cifrado ---------- */
+  async function enviar(tipo, payload, botaoId, statusId, formId) {
+    if (!MOD) { status(statusId, "A moderação ainda está sendo ativada. Nada foi enviado.", "erro"); return; }
+    const botao = $(botaoId); botao.disabled = true;
+    status(statusId, "Cifrando no seu aparelho e espelhando o envelope…");
+    try {
+      const envelope = await STALKER.cifrarEnvelope(tipo, payload, MOD);
+      const r = await STALKER.publicarRegistro(envelope);
+      $(formId).reset();
+      status(statusId,
+        "Recebido e cifrado. Código do registro: " + envelope.id +
+        "\nEspelho: " + (r.espelho ? "paste público cifrado criado" : "paste indisponível; ficou nos brokers") +
+        " • Brokers: " + r.brokers +
+        "\nGuarde o código. A exclusão do espelho cifrado não é garantida. Em perigo, ligue 190.", "ok");
+    } catch (e) {
+      status(statusId, "Não consegui enviar agora (" + e.message + "). Nada foi publicado em texto puro. Tente de novo ou procure a delegacia/180/190.", "erro");
+    } finally { botao.disabled = !MOD; }
+  }
+
+  $("form-denuncia").addEventListener("submit", e => {
+    e.preventDefault();
+    const comportamentos = marcados("d-comportamento");
+    if (!comportamentos.length) { status("d-status", "Marque pelo menos um comportamento do perseguidor.", "erro"); return; }
+    if (!$("d-consentimento").checked) { status("d-status", "Confirme que você entendeu os avisos para enviar.", "erro"); return; }
+    enviar("denuncia", {
+      tipo: "denuncia",
+      nomePerseguidor: valor("d-nome"), personalidade: valor("d-personalidade"),
+      relato: valor("d-relato"), relacao: valor("d-relacao"), desdeQuando: valor("d-desde"),
+      frequencia: valor("d-frequencia"), risco: valor("d-risco"), boMedida: valor("d-bo"),
+      comportamentos, ajudaPedida: marcados("d-ajuda-tipo"),
+      cidade: valor("d-cidade"), bairro: valor("d-bairro"),
+      autorizaLocal: $("d-autoriza-local").checked, contato: valor("d-contato")
+    }, "d-enviar", "d-status", "form-denuncia");
+  });
+
+  $("form-ajuda").addEventListener("submit", e => {
+    e.preventDefault();
+    const tiposAjuda = marcados("a-tipo");
+    if (!valor("a-contato")) { status("a-status", "Deixe um contato para a moderação fazer a ponte.", "erro"); return; }
+    if (!tiposAjuda.length) { status("a-status", "Marque pelo menos um tipo de ajuda.", "erro"); return; }
+    if (!$("a-consentimento").checked) { status("a-status", "Confirme que você entendeu os avisos para enviar.", "erro"); return; }
+    enviar("ajuda", {
+      tipo: "ajuda", nome: valor("a-nome"), contato: valor("a-contato"),
+      cidade: valor("a-cidade"), bairro: valor("a-bairro"), tiposAjuda,
+      disponibilidade: valor("a-disponibilidade"), mensagem: valor("a-mensagem"),
+      casoCodigo: valor("a-caso")
+    }, "a-enviar", "a-status", "form-ajuda");
+    $("a-caso-aviso").classList.add("oculto");
+  });
+
+  /* ---------- casos públicos (só assinados e verificados) ---------- */
+  function renderCasos() {
+    const filtroComp = $("filtro-comportamento").value;
+    const filtroLocal = $("filtro-cidade").value.trim().toLowerCase();
+    const casos = [...casosVerificados.values()]
+      .filter(c => !filtroComp || c.comportamentos.includes(filtroComp))
+      .filter(c => !filtroLocal || ((c.cidade || "") + " " + (c.bairro || "")).toLowerCase().includes(filtroLocal))
+      .sort((a, b) => b.ts - a.ts);
+    if (MOD) status("casos-status", casos.length
+      ? casos.length + " caso(s) público(s) anonimizado(s), com assinatura da moderação conferida."
+      : "Nenhum caso público assinado encontrado ainda.");
+    $("lista-casos").innerHTML = casos.map(c =>
+      '<article class="caso"><h3>' + esc(c.codigo) + "</h3>" +
+      ((c.cidade || c.bairro) ? '<p class="muted">📍 ' + esc([c.bairro, c.cidade].filter(Boolean).join(", ")) + "</p>" : "") +
+      '<div class="etiquetas">' + c.comportamentos.map(v =>
+        '<span class="etiqueta">' + esc(STALKER.ROTULO_COMPORTAMENTO[v] || v) + "</span>").join("") + "</div>" +
+      (c.ajudaPedida.length ? '<p><strong>Ajuda pedida:</strong></p><div class="etiquetas">' +
+        c.ajudaPedida.map(v => '<span class="etiqueta ajuda">' + esc(STALKER.ROTULO_AJUDA[v] || v) + "</span>").join("") + "</div>" : "") +
+      '<p class="muted">Publicado pela moderação em ' + esc(new Date(c.ts).toLocaleString("pt-BR")) + "</p>" +
+      '<button class="btn btn-primario" type="button" data-ajudar-caso="' + esc(c.codigo) + '">Oferecer ajuda neste caso</button></article>'
+    ).join("");
+    document.querySelectorAll("[data-ajudar-caso]").forEach(b =>
+      b.addEventListener("click", () => {
+        $("a-caso").value = b.dataset.ajudarCaso;
+        const aviso = $("a-caso-aviso");
+        aviso.textContent = "Você está oferecendo ajuda no caso " + b.dataset.ajudarCaso + ". A moderação faz a ponte; seu contato fica cifrado.";
+        aviso.classList.remove("oculto");
+        abrirAba("ajudar");
+        $("ajudar").scrollIntoView({ behavior: "smooth" });
+      }));
+  }
+  $("filtro-comportamento").addEventListener("change", renderCasos);
+  $("filtro-cidade").addEventListener("input", renderCasos);
+
+  /* ---------- identidade da moderação (localStorage) ---------- */
+  function carregarIdentidade() {
+    try {
+      const bruto = localStorage.getItem(CHAVE_LOCAL);
+      identidade = bruto ? JSON.parse(bruto) : null;
+      if (identidade && !STALKER.identidadeValida(identidade)) identidade = null;
+    } catch (e) { identidade = null; }
+    atualizarModeracao();
+  }
+  function salvarIdentidade() {
+    try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(identidade)); } catch (e) {}
+    atualizarModeracao();
+  }
+  function atualizarModeracao() {
+    if (!identidade) {
+      status("m-status", MOD
+        ? "Nenhuma identidade neste navegador. Importe o código de backup da moderação para decifrar envelopes."
+        : "Nenhuma identidade neste navegador. Gere a identidade, guarde o backup e envie o trecho público ao Muse para commitar.");
+      $("m-config").value = "";
+      return;
+    }
+    $("m-config").value = STALKER.trechoConfiguracao(identidade);
+    if (!MOD) status("m-status", "Identidade gerada neste navegador. Guarde o código de backup e envie o trecho público abaixo ao Muse para commitar. Até lá, os formulários não enviam nada.", "ok");
+    else if (STALKER.identidadeConfereConfig(identidade, MOD))
+      status("m-status", "Identidade confere com a configuração pública do site. Você pode decifrar envelopes e publicar casos assinados.", "ok");
+    else status("m-status", "Atenção: esta identidade NÃO confere com a configuração pública do site. Envelopes foram cifrados para outra chave; importe o backup certo ou atualize a configuração.", "erro");
+  }
+  $("m-gerar").addEventListener("click", async () => {
+    if (identidade && !confirm("Já existe uma identidade neste navegador. Gerar outra apaga a atual daqui e pode impedir decifrar envelopes antigos. Continuar?")) return;
+    identidade = await STALKER.criarIdentidade("moderacao");
+    salvarIdentidade();
+    $("m-backup").value = STALKER.codificarBackup(identidade);
+    status("m-status", "Identidade criada. Guarde AGORA o código de backup fora deste aparelho e envie só o trecho público ao Muse. Nunca envie o backup.", "ok");
+  });
+  $("m-mostrar-backup").addEventListener("click", () => {
+    if (!identidade) { status("m-status", "Nenhuma identidade neste navegador.", "erro"); return; }
+    if (!confirm("O código de backup contém as chaves privadas. Mostre só se ninguém estiver vendo sua tela. Continuar?")) return;
+    $("m-backup").value = STALKER.codificarBackup(identidade);
+  });
+  $("m-apagar").addEventListener("click", () => {
+    if (!confirm("Apagar a identidade deste navegador? Sem o código de backup, envelopes não poderão ser decifrados.")) return;
+    identidade = null;
+    try { localStorage.removeItem(CHAVE_LOCAL); } catch (e) {}
+    $("m-backup").value = ""; decifrados.clear(); $("m-recebidos").innerHTML = "";
+    atualizarModeracao();
+  });
+  $("m-importar-btn").addEventListener("click", () => {
+    try {
+      identidade = STALKER.decodificarBackup($("m-importar").value);
+      $("m-importar").value = ""; $("m-backup").value = "";
+      salvarIdentidade();
+    } catch (e) { status("m-status", "Backup inválido: " + e.message, "erro"); }
+  });
+  async function copiar(id) {
+    const el = $(id);
+    if (!el.value) return;
+    try { await navigator.clipboard.writeText(el.value); }
+    catch (e) { el.select(); document.execCommand("copy"); }
+  }
+  $("m-copiar-backup").addEventListener("click", () => copiar("m-backup"));
+  $("m-copiar-config").addEventListener("click", () => copiar("m-config"));
+
+  /* ---------- envelopes recebidos e publicação de caso ---------- */
+  function resumoPayload(p) {
+    const linhas = [];
+    const rotulos = { nomePerseguidor: "Nome do perseguidor (privado)", personalidade: "Personalidade",
+      relato: "Relato", relacao: "Relação", desdeQuando: "Desde quando", frequencia: "Frequência",
+      risco: "Risco percebido", boMedida: "BO/medida", cidade: "Cidade", bairro: "Bairro",
+      contato: "Contato (privado)", nome: "Nome de quem ajuda", disponibilidade: "Disponibilidade",
+      mensagem: "Mensagem", casoCodigo: "Caso relacionado" };
+    for (const k of Object.keys(rotulos)) if (p[k]) linhas.push(rotulos[k] + ": " + p[k]);
+    if (p.comportamentos && p.comportamentos.length)
+      linhas.push("Comportamentos: " + p.comportamentos.map(v => STALKER.ROTULO_COMPORTAMENTO[v] || v).join("; "));
+    if (p.ajudaPedida && p.ajudaPedida.length)
+      linhas.push("Ajuda pedida: " + p.ajudaPedida.map(v => STALKER.ROTULO_AJUDA[v] || v).join("; "));
+    if (p.tiposAjuda && p.tiposAjuda.length)
+      linhas.push("Tipos de ajuda oferecidos: " + p.tiposAjuda.map(v => STALKER.ROTULO_AJUDA[v] || v).join("; "));
+    if (p.tipo === "denuncia") linhas.push("Autorizou cidade/bairro no caso público: " + (p.autorizaLocal ? "sim" : "não"));
+    return linhas.join("\n");
+  }
+  async function renderRecebidos() {
+    const caixa = $("m-recebidos");
+    if (!MOD) { caixa.innerHTML = '<p class="aviso">A configuração pública ainda não foi commitada. Depois do commit e da publicação, os envelopes recebidos aparecem aqui para decifrar.</p>'; return; }
+    if (!identidade || !STALKER.identidadeConfereConfig(identidade, MOD)) {
+      caixa.innerHTML = '<p class="aviso">Importe a identidade que confere com a configuração pública para decifrar os envelopes.</p>'; return;
+    }
+    const envelopes = [...registros.values()]
+      .filter(r => r.tipo === "denuncia" || r.tipo === "ajuda")
+      .sort((a, b) => b.ts - a.ts);
+    if (!envelopes.length) { caixa.innerHTML = '<p class="muted">Nenhum envelope recebido dos brokers ainda.</p>'; return; }
+    let html = "";
+    for (const rec of envelopes) {
+      let payload = decifrados.get(rec.id), erro = "";
+      if (!payload) {
+        try { payload = await STALKER.decifrarEnvelope(rec, identidade); decifrados.set(rec.id, payload); }
+        catch (e) { erro = e.message; }
+      }
+      html += '<div class="registro" data-registro="' + esc(rec.id) + '"><h3>' +
+        (rec.tipo === "denuncia" ? "🚨 Denúncia" : "🤝 Oferta de ajuda") + " — " + esc(rec.id) + "</h3>" +
+        '<p class="muted">Recebido em ' + esc(new Date(rec.ts).toLocaleString("pt-BR")) +
+        (rec.espelhos && rec.espelhos.length ? " • espelho cifrado registrado" : " • sem espelho") + "</p>";
+      if (erro) html += '<p class="status erro">Não decifrou: ' + esc(erro) + "</p>";
+      else {
+        html += "<pre>" + esc(resumoPayload(payload)) + "</pre>";
+        if (rec.tipo === "denuncia") {
+          const nomeComp = "pub-comp-" + rec.id, nomeAjuda = "pub-ajuda-" + rec.id;
+          html += "<h4>Publicar caso anonimizado</h4>" +
+            '<p class="muted">Confira e edite antes de publicar. Nome, contato, personalidade e relato nunca vão para o caso público.</p>' +
+            '<label class="campo">Código público</label><input type="text" maxlength="24" data-pub-codigo value="' + esc(STALKER.novoCodigoCaso()) + '">' +
+            '<div class="grade grade-2"><div><label class="campo">Cidade pública</label><input type="text" maxlength="60" data-pub-cidade value="' +
+              esc(payload.autorizaLocal ? (payload.cidade || "") : "") + '"></div>' +
+            '<div><label class="campo">Bairro público</label><input type="text" maxlength="60" data-pub-bairro value="' +
+              esc(payload.autorizaLocal ? (payload.bairro || "") : "") + '"></div></div>' +
+            '<div data-pub-comportamentos></div>' +
+            '<fieldset><legend>Ajuda pedida no caso público</legend><div class="opcoes">' +
+              htmlOpcoes(STALKER.TIPOS_AJUDA, nomeAjuda, payload.ajudaPedida || []) + "</div></fieldset>" +
+            '<div class="linha-botoes"><button class="btn btn-primario" type="button" data-publicar-caso="' + esc(rec.id) + '">Assinar e publicar caso anonimizado</button></div>' +
+            '<p class="status" data-pub-status role="status"></p>';
+        }
+      }
+      html += "</div>";
+    }
+    caixa.innerHTML = html;
+    caixa.querySelectorAll("[data-registro]").forEach(el => {
+      const payload = decifrados.get(el.dataset.registro);
+      const alvo = el.querySelector("[data-pub-comportamentos]");
+      if (payload && alvo) montarComportamentos(alvo, "pub-comp-" + el.dataset.registro, payload.comportamentos || []);
+    });
+    caixa.querySelectorAll("[data-publicar-caso]").forEach(botao =>
+      botao.addEventListener("click", async () => {
+        const el = botao.closest("[data-registro]");
+        const st = el.querySelector("[data-pub-status]");
+        botao.disabled = true; st.textContent = "Assinando e publicando…"; st.className = "status";
+        try {
+          const caso = await STALKER.assinarCaso(identidade, {
+            codigo: el.querySelector("[data-pub-codigo]").value.trim().toUpperCase(),
+            comportamentos: [...el.querySelectorAll('input[name="pub-comp-' + el.dataset.registro + '"]:checked')].map(i => i.value),
+            ajudaPedida: [...el.querySelectorAll('input[name="pub-ajuda-' + el.dataset.registro + '"]:checked')].map(i => i.value),
+            cidade: el.querySelector("[data-pub-cidade]").value.trim(),
+            bairro: el.querySelector("[data-pub-bairro]").value.trim()
+          });
+          const r = await STALKER.publicarRegistro(caso);
+          casosVerificados.set(caso.id, caso); renderCasos();
+          st.textContent = "Caso " + caso.codigo + " publicado e assinado. Espelho: " +
+            (r.espelho ? "criado" : "indisponível") + " • Brokers: " + r.brokers;
+          st.className = "status ok";
+        } catch (e) {
+          st.textContent = "Não publicou: " + e.message; st.className = "status erro";
+        } finally { botao.disabled = false; }
+      }));
+  }
+  $("m-atualizar").addEventListener("click", renderRecebidos);
+
+  /* ---------- rede: brokers públicos retained ---------- */
+  async function aoRegistro(topico, rec) {
+    if (!rec || typeof rec !== "object" || typeof rec.id !== "string") return;
+    if (rec.tipo === "caso-publico") {
+      if (await STALKER.verificarCaso(rec, MOD)) {
+        registros.set(rec.id, rec); casosVerificados.set(rec.id, rec); renderCasos();
+      }
+      return; // caso sem assinatura válida da moderação nunca é exibido
+    }
+    if ((rec.tipo === "denuncia" || rec.tipo === "ajuda") && STALKER.validarEnvelope(rec))
+      registros.set(rec.id, rec);
+  }
+  carregarIdentidade();
+  renderCasos();
+  STALKER.conectar(aoRegistro)
+    .then(n => status("status-geral", "Conectado a " + n + " broker(s) público(s). Casos assinados e envelopes cifrados são recebidos por aqui."))
+    .catch(e => status("status-geral", "Brokers públicos indisponíveis agora (" + e.message + "). Você ainda pode ligar 190/180 e procurar a delegacia.", "erro"));
+})();
+</script>
+</body>
+</html>
