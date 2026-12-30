@@ -22,7 +22,10 @@ vm.createContext(caixa);
 vm.runInContext(m[1], caixa);
 const STALKER = caixa.module.exports;
 
-assert.equal(STALKER.MODERACAO_PUB, null, "bootstrap deve começar com MODERACAO_PUB = null");
+assert.ok(STALKER.MODERACAO_PUB && STALKER.MODERACAO_PUB.ecdhPub && STALKER.MODERACAO_PUB.ecdsaPub,
+  "moderação deve estar configurada com chaves públicas");
+assert.ok(!JSON.stringify(STALKER.MODERACAO_PUB).includes("Priv"),
+  "configuração pública não pode conter chave privada");
 assert.equal(STALKER.TOPICO, "cadastro-stalker/v1");
 
 // 1) Identidade da moderação (ECDH + ECDSA), como no bootstrap da página.
